@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leen Arnaout — computational biologist working in human genomics, reproductive health, and complex disease.">
+  <title>Leen Arnaout</title>
+  <style>
+    /* The palette and type system are controlled here. */
+    :root {
+      color-scheme: light;
+      --background: #eee9f0;
+      --ink: #29232e;
+      --muted: #615667;
+      --accent: #432754;
+      --line: #d3cad9;
+      --selection: #ded1e7;
+      --max-width: 980px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 2rem; }
+    ::selection { background: var(--selection); color: var(--accent); }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 400 1rem/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: .21em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--max-width), calc(100% - 3rem)); margin: 0 auto; }
+    .skip { position: absolute; top: -5rem; left: 1rem; padding: .5rem .75rem; background: var(--background); z-index: 2; }
+    .skip:focus { top: .75rem; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+    .wordmark { color: var(--accent); font-size: .92rem; font-weight: 650; text-decoration: none; letter-spacing: .01em; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.35rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .875rem; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2 { font-family: var(--sans); color: var(--accent); font-weight: 600; letter-spacing: -.055em; }
+    h1 { font-size: clamp(2.8rem, 7.6vw, 5.5rem); line-height: 1.08; margin-bottom: 1.15rem; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.15rem); line-height: 1.2; letter-spacing: -.045em; margin-bottom: 1.55rem; }
+    h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.45; margin-bottom: .5rem; }
+    p { margin-bottom: 1rem; }
+    .hero { padding-block: clamp(3.8rem, 9vw, 6.7rem) clamp(3.2rem, 7vw, 5rem); }
+    .subtitle { font-size: clamp(1.05rem, 2.7vw, 1.35rem); color: var(--accent); font-weight: 500; margin-bottom: 2.6rem; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 5rem); }
+    .intro p { font-size: 1.08rem; max-width: 38rem; }
+    .affiliations { border-left: 1px solid var(--line); padding-left: 1.55rem; align-self: start; }
+    .affiliations p { font-size: .9rem; line-height: 1.55; margin-bottom: 1.15rem; }
+    .affiliations strong { display: block; font-weight: 650; margin-bottom: .25rem; }
+    .affiliations span { color: var(--muted); }
+    .links { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.55rem; font-size: .92rem; font-weight: 550; }
+    section.content { border-top: 1px solid var(--line); padding-block: 3.2rem; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr); gap: 2.6rem; }
+    .section-grid > h2 { position: relative; }
+    .section-grid > div > p { max-width: 42rem; }
+    .research-item { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+    .research-item:first-child { padding-top: 0; }
+    .research-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .research-item p, .education p { color: var(--muted); font-size: .97rem; margin-bottom: 0; }
+    .education + .education { margin-top: 1.5rem; }
+    .education h3 { margin-bottom: .2rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .wrap {width: calc(100% - 2rem);}
+      header {flex-direction: column; align-items: flex-start; gap: .7rem; padding-block: 1rem;}
+      nav {gap: .8rem 1.2rem;}
+      .intro, .section-grid {grid-template-columns: 1fr; gap: 1.3rem;}
+      .intro p {font-size: 1rem;}
+      .affiliations {padding-left: 1rem;}
+      .hero {padding-block: 3.3rem 2.8rem;}
+      .subtitle {margin-bottom: 1.7rem;}
+      section.content {padding-block: 2.25rem;}
+      h2 {margin-bottom: .15rem;}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <a href="#about" class="wordmark">Leen Arnaout</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#background">Background</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="about" class="hero" aria-labelledby="name">
+        <h1 id="name">Leen Arnaout</h1>
+        <p class="subtitle">Computational biology &amp; genomics</p>
+        <div class="intro">
+          <div>
+            <p>I am a computational biologist interested in the intersection of genomics, reproductive health, and complex disease.</p>
+            <p>My research uses integrative computational approaches to understand biological variation across populations, datasets, and scales of human health.</p>
+            <div class="links" aria-label="Professional links">
+              <a href="https://github.com/arnaoutleen">GitHub</a>
+              <!-- Add confirmed links to Google Scholar, ORCID and a public CV here.
+              Example: <a href="cv.pdf">CV (PDF)</a> -->
+            </div>
+          </div>
+          <aside class="affiliations" aria-label="Academic affiliations">
+            <p><strong>UC Berkeley &amp; UC San Francisco</strong><span>Joint Graduate Program in Bioengineering</span></p>
+            <p><strong>University of Pennsylvania</strong><span>Incoming postdoctoral researcher</span></p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="research" class="content section-grid" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <div>
+          <article class="research-item">
+            <h3>Pregnancy and the human microbiome</h3>
+            <p>Cross-study integration of vaginal, oral, and gut microbiome data to investigate maternal health and preterm birth.</p>
+          </article>
+          <article class="research-item">
+            <h3>Reproductive and maternal genomics</h3>
+            <p>Interests in integrating genomic, molecular, and clinical data to understand pregnancy outcomes and reproductive conditions, including endometriosis.</p>
+          </article>
+          <article class="research-item">
+            <h3>Complex disease and reproducible research</h3>
+            <p>Interests in computational approaches to heterogeneous disease phenotypes, data harmonization, and open, reproducible science.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="background" class="content section-grid" aria-labelledby="background-heading">
+        <h2 id="background-heading">Background</h2>
+        <div>
+          <article class="education">
+            <h3>Bioengineering · Doctoral training</h3>
+            <p>University of California, Berkeley &amp; University of California, San Francisco</p>
+          </article>
+          <article class="education">
+            <h3>Postdoctoral training · Incoming</h3>
+            <p>University of Pennsylvania</p>
+          </article>
+          <!-- Add verified publications, awards, and other positions as desired. -->
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Leen Arnaout</span>
+      <a href="#about">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
